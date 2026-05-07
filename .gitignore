@@ -1,0 +1,11 @@
+*.AppImage
+*.deb
+*.exe
+*.dmg
+*.zip
+*.blockmap
+latest*.yml
+linux-unpacked/
+win-unpacked/
+builder-debug.yml
+builder-effective-config.yaml
