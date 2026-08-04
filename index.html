@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SBFCore · POS — Descargas</title>
+<meta name="description" content="Descarga la última versión de SBFCore POS para Windows y Linux." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sky-1: #eaf2ff;
+    --sky-2: #f4f0ff;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-solid: #ffffff;
+    --ink: #182559;
+    --ink-muted: #5b6690;
+    --ink-faint: #8a92b8;
+    --blue: #2f8ff0;
+    --blue-deep: #1f6fd6;
+    --purple: #8a5cf6;
+    --purple-deep: #6e3ff0;
+    --line: rgba(24, 37, 89, 0.1);
+    --good: #1fa971;
+    --good-bg: rgba(31, 169, 113, 0.12);
+    --shadow-soft: 0 20px 45px -24px rgba(37, 57, 139, 0.35);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 14px 34px -22px rgba(37, 57, 139, 0.28);
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+    --display: "Poppins", "Nunito Sans", sans-serif;
+    --sans: "Nunito Sans", -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sky-1: #0d1230;
+      --sky-2: #171235;
+      --surface: rgba(26, 27, 58, 0.72);
+      --surface-solid: #1a1b3a;
+      --ink: #eef1ff;
+      --ink-muted: #a7add9;
+      --ink-faint: #767ca8;
+      --blue: #5aa8ff;
+      --blue-deep: #7fbcff;
+      --purple: #a687ff;
+      --purple-deep: #bda2ff;
+      --line: rgba(238, 241, 255, 0.12);
+      --good: #3fd996;
+      --good-bg: rgba(63, 217, 150, 0.14);
+      --shadow-soft: 0 20px 45px -24px rgba(0, 0, 0, 0.6);
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 14px 34px -22px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --sky-1: #0d1230;
+    --sky-2: #171235;
+    --surface: rgba(26, 27, 58, 0.72);
+    --surface-solid: #1a1b3a;
+    --ink: #eef1ff;
+    --ink-muted: #a7add9;
+    --ink-faint: #767ca8;
+    --blue: #5aa8ff;
+    --blue-deep: #7fbcff;
+    --purple: #a687ff;
+    --purple-deep: #bda2ff;
+    --line: rgba(238, 241, 255, 0.12);
+    --good: #3fd996;
+    --good-bg: rgba(63, 217, 150, 0.14);
+    --shadow-soft: 0 20px 45px -24px rgba(0, 0, 0, 0.6);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 14px 34px -22px rgba(0, 0, 0, 0.55);
+  }
+
+  :root[data-theme="light"] {
+    --sky-1: #eaf2ff;
+    --sky-2: #f4f0ff;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-solid: #ffffff;
+    --ink: #182559;
+    --ink-muted: #5b6690;
+    --ink-faint: #8a92b8;
+    --blue: #2f8ff0;
+    --blue-deep: #1f6fd6;
+    --purple: #8a5cf6;
+    --purple-deep: #6e3ff0;
+    --line: rgba(24, 37, 89, 0.1);
+    --good: #1fa971;
+    --good-bg: rgba(31, 169, 113, 0.12);
+    --shadow-soft: 0 20px 45px -24px rgba(37, 57, 139, 0.35);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 14px 34px -22px rgba(37, 57, 139, 0.28);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(120% 90% at 15% -10%, var(--sky-1), transparent 60%),
+                radial-gradient(120% 90% at 100% 0%, var(--sky-2), transparent 55%),
+                var(--sky-1);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(20px, 5vw, 56px) 18px 48px;
+  }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, .platform-card:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* ---------- header ---------- */
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wordmark-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--purple) 60%, transparent);
+    flex: none;
+  }
+  .wordmark-badge svg { width: 18px; height: 18px; }
+
+  .wordmark-text {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.32rem;
+    letter-spacing: -0.01em;
+  }
+  .wordmark-text .core { color: var(--ink); }
+  .wordmark-text .pos {
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .repo-link {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    white-space: nowrap;
+  }
+  .repo-link:hover { color: var(--purple); border-color: color-mix(in srgb, var(--purple) 40%, var(--line)); }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    background: var(--surface-solid);
+  }
+  .hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- detector card ---------- */
+
+  .detector {
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: clamp(22px, 5vw, 34px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink-muted);
+    background: color-mix(in srgb, var(--blue) 10%, transparent);
+    border-radius: 999px;
+    padding: 6px 14px 6px 10px;
+  }
+  .status-pill .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    flex: none;
+  }
+  .status-pill.is-ready { background: var(--good-bg); }
+  .status-pill.is-ready .dot { background: var(--good); }
+  .status-pill.is-error { background: rgba(224, 78, 65, 0.12); }
+  .status-pill.is-error .dot { background: #e04e41; }
+
+  .cursor {
+    display: inline-block;
+    width: 6px;
+    height: 1em;
+    background: currentColor;
+    margin-left: 2px;
+    opacity: 0.6;
+    animation: blink 1s steps(1) infinite;
+    vertical-align: -0.12em;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+  .primary-name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.35rem, 4vw, 1.65rem);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .primary-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .primary-meta b { color: var(--ink); font-weight: 700; }
+
+  .cta {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: #ffffff;
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 15px 26px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--purple) 70%, transparent);
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -14px color-mix(in srgb, var(--purple) 80%, transparent); }
+  .cta:active { transform: translateY(0); }
+  .cta[aria-disabled="true"] { pointer-events: none; opacity: 0.5; }
+  .cta .arrow { font-size: 1.1em; line-height: 1; }
+
+  .other-platform {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+  .other-platform a { color: var(--purple-deep); text-decoration: none; font-weight: 700; }
+  .other-platform a:hover { text-decoration: underline; }
+
+  /* ---------- platform grid ---------- */
+
+  .platform-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 4px 6px;
+  }
+  .platform-section-head h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .platform-section-head span {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    font-weight: 700;
+  }
+
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .platform-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 18px 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  a.platform-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--purple) 45%, var(--line));
+    box-shadow: 0 20px 38px -20px color-mix(in srgb, var(--purple) 45%, transparent);
+  }
+  .platform-card.is-empty { opacity: 0.55; }
+
+  .platform-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 22%, transparent), color-mix(in srgb, var(--purple) 22%, transparent));
+    flex: none;
+  }
+  .platform-icon svg { width: 20px; height: 20px; stroke: var(--purple-deep); }
+
+  .platform-name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .platform-sub {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    margin-top: -6px;
+  }
+
+  .platform-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .platform-foot .size { font-weight: 800; color: var(--ink); }
+  .platform-foot .dl-arrow {
+    color: var(--purple-deep);
+    font-weight: 800;
+    opacity: 0;
+    transform: translateX(-3px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  a.platform-card:hover .dl-arrow { opacity: 1; transform: translateX(0); }
+
+  /* ---------- footer / error ---------- */
+
+  .error-box {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px clamp(20px, 5vw, 30px);
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  .error-box.is-visible { display: block; }
+  .error-box a { color: var(--purple-deep); font-weight: 700; }
+
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+    line-height: 1.7;
+    padding: 8px 12px 0;
+  }
+  footer a { color: var(--ink-muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+  footer a:hover { color: var(--purple-deep); }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="wordmark">
+        <span class="wordmark-badge">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.8 2.8M15.2 15.2L18 18M18 6l-2.8 2.8M8.8 15.2L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="wordmark-text"><span class="core">SBFCore</span> <span class="pos">POS</span></span>
+      </div>
+      <a class="repo-link" href="https://github.com/sbfcorp/sbfutils-pos-updates/releases" target="_blank" rel="noopener">
+        Ver todos los releases ↗
+      </a>
+    </header>
+
+    <div class="hero">
+      <img src="assets/hero-sbfcore-pos.jpg" alt="SBFCore, el asistente en la nube, y SBFCore POS, la terminal de punto de venta, trabajando juntos en una tienda" width="1600" height="900" />
+    </div>
+
+    <section class="detector" aria-live="polite">
+      <div class="status-pill" id="readout">
+        <span class="dot"></span>
+        <span id="readout-text">Detectando tu sistema<span class="cursor"></span></span>
+      </div>
+      <div id="primary-block" hidden>
+        <div class="primary-name" id="primary-name"></div>
+        <div class="primary-meta" id="primary-meta"></div>
+      </div>
+      <a class="cta" id="cta-button" href="#" aria-disabled="true">
+        <span id="cta-label">Buscando la última versión…</span>
+        <span class="arrow">↓</span>
+      </a>
+      <p class="other-platform" id="other-platform-line" hidden></p>
+    </section>
+
+    <section>
+      <div class="platform-section-head">
+        <h2>Todas las plataformas</h2>
+        <span id="platform-count"></span>
+      </div>
+      <div class="platform-grid" id="platform-grid">
+        <div class="platform-card is-empty">
+          <div class="platform-name">Cargando catálogo…</div>
+          <div class="platform-sub">consultando api.github.com</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="error-box" id="error-box">
+      No se pudo consultar la lista de versiones (puede ser un límite temporal de la API de GitHub).
+      Puedes ver y descargar los instaladores directamente en
+      <a href="https://github.com/sbfcorp/sbfutils-pos-updates/releases" target="_blank" rel="noopener">la página de releases</a>.
+    </div>
+
+    <footer>
+      SBFCorp © 2026 · Powering Every Transaction.<br />
+      ¿Problemas con la instalación? Contacta a helpdesk@sbfcorp.com
+    </footer>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  var REPO = "sbfcorp/sbfutils-pos-updates";
+  var API_URL = "https://api.github.com/repos/" + REPO + "/releases?per_page=40";
+
+  var ICONS = {
+    windows: '<svg viewBox="0 0 24 24" fill="none"><path d="M3 5.5L10.5 4.4V11H3V5.5ZM11.5 4.3L21 3V11H11.5V4.3ZM3 12H10.5V18.6L3 17.5V12ZM11.5 12H21V20L11.5 18.7V12Z" fill="currentColor" stroke="none"/></svg>',
+    linux: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-1.1 0-2 1.3-2 3 0 1-.3 1.8-.9 2.6C7.9 10 7 11.4 7 13c0 1 .3 1.8 1 2.4-.6.5-1 1.2-1 2.1 0 1.9 2.2 3.5 5 3.5s5-1.6 5-3.5c0-.9-.4-1.6-1-2.1.7-.6 1-1.4 1-2.4 0-1.6-.9-3-2.1-4.4-.6-.8-.9-1.6-.9-2.6 0-1.7-.9-3-2-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10.3" cy="12.3" r=".9" fill="currentColor" stroke="none"/><circle cx="13.7" cy="12.3" r=".9" fill="currentColor" stroke="none"/></svg>',
+    package: '<svg viewBox="0 0 24 24" fill="none"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+  };
+
+  var PLATFORMS = {
+    "win-x64": {
+      label: "Windows",
+      detail: "64 bits · instalador .exe",
+      match: function (name) { return /\.exe$/i.test(name); },
+      icon: ICONS.windows
+    },
+    "linux-appimage": {
+      label: "Linux · AppImage",
+      detail: "Portable, cualquier distribución",
+      match: function (name) { return /\.AppImage$/i.test(name); },
+      icon: ICONS.package
+    },
+    "linux-deb": {
+      label: "Linux · .deb",
+      detail: "Debian, Ubuntu y derivados",
+      match: function (name) { return /\.deb$/i.test(name); },
+      icon: ICONS.linux
+    }
+  };
+
+  var PLATFORM_ORDER = ["win-x64", "linux-appimage", "linux-deb"];
+
+  function formatBytes(bytes) {
+    var mb = bytes / (1024 * 1024);
+    return mb.toFixed(mb >= 100 ? 0 : 1) + " MB";
+  }
+
+  function formatDate(iso) {
+    var d = new Date(iso);
+    return d.toLocaleDateString("es-HN", { year: "numeric", month: "short", day: "numeric" });
+  }
+
+  function detectPlatformKey() {
+    var ua = navigator.userAgent || "";
+    if (/Windows/i.test(ua)) return "win-x64";
+    if (/Linux/i.test(ua) && !/Android/i.test(ua)) return "linux-appimage";
+    return null;
+  }
+
+  function classify(assetName) {
+    for (var i = 0; i < PLATFORM_ORDER.length; i++) {
+      var key = PLATFORM_ORDER[i];
+      if (PLATFORMS[key].match(assetName)) return key;
+    }
+    return null;
+  }
+
+  function setReadout(text, state) {
+    var el = document.getElementById("readout");
+    var textEl = document.getElementById("readout-text");
+    el.className = "status-pill" + (state ? " " + state : "");
+    textEl.textContent = text;
+  }
+
+  function renderPrimary(byPlatform, detectedKey) {
+    var ctaButton = document.getElementById("cta-button");
+    var ctaLabel = document.getElementById("cta-label");
+    var primaryBlock = document.getElementById("primary-block");
+    var primaryName = document.getElementById("primary-name");
+    var primaryMeta = document.getElementById("primary-meta");
+    var otherLine = document.getElementById("other-platform-line");
+
+    var entry = detectedKey ? byPlatform[detectedKey] : null;
+
+    if (!entry) {
+      var fallbackKey = PLATFORM_ORDER.filter(function (k) { return byPlatform[k]; })[0];
+      if (!fallbackKey) {
+        setReadout("Sin instaladores publicados todavía", "is-error");
+        ctaLabel.textContent = "No hay releases disponibles";
+        return;
+      }
+      entry = byPlatform[fallbackKey];
+      detectedKey = fallbackKey;
+      setReadout("No identificamos tu sistema automáticamente", "is-ready");
+    } else {
+      setReadout("Sistema detectado: " + PLATFORMS[detectedKey].label, "is-ready");
+    }
+
+    primaryBlock.hidden = false;
+    primaryName.textContent = "Descarga " + PLATFORMS[detectedKey].label;
+    primaryMeta.innerHTML =
+      "<b>v" + entry.tag.replace(/^v/, "") + "</b>" +
+      "<span>" + formatBytes(entry.asset.size) + "</span>" +
+      "<span>" + formatDate(entry.published_at) + "</span>";
+
+    ctaButton.href = entry.asset.browser_download_url;
+    ctaButton.removeAttribute("aria-disabled");
+    ctaLabel.textContent = "Descargar para " + PLATFORMS[detectedKey].label;
+
+    var others = PLATFORM_ORDER.filter(function (k) { return k !== detectedKey && byPlatform[k]; });
+    if (others.length > 0) {
+      var names = others.map(function (k) { return PLATFORMS[k].label; }).join(" · ");
+      otherLine.hidden = false;
+      otherLine.innerHTML = "También disponible para <a href=\"#platform-grid\">" + names + "</a>.";
+    }
+  }
+
+  function renderGrid(byPlatform) {
+    var grid = document.getElementById("platform-grid");
+    grid.innerHTML = "";
+
+    var count = 0;
+    PLATFORM_ORDER.forEach(function (key) {
+      var entry = byPlatform[key];
+      var platform = PLATFORMS[key];
+      var el = document.createElement(entry ? "a" : "div");
+      el.className = "platform-card" + (entry ? "" : " is-empty");
+      if (entry) {
+        el.href = entry.asset.browser_download_url;
+        count++;
+      }
+
+      var footHtml = entry
+        ? '<span class="size">' + formatBytes(entry.asset.size) + "</span><span class=\"dl-arrow\">↓</span>"
+        : '<span class="size">—</span>';
+
+      el.innerHTML =
+        '<span class="platform-icon">' + platform.icon + "</span>" +
+        '<span class="platform-name">' + platform.label + "</span>" +
+        '<span class="platform-sub">' + (entry ? "v" + entry.tag.replace(/^v/, "") + " · " + formatDate(entry.published_at) : platform.detail + " · sin build") + "</span>" +
+        '<span class="platform-foot">' + footHtml + "</span>";
+
+      grid.appendChild(el);
+    });
+
+    document.getElementById("platform-count").textContent = count + " disponible" + (count === 1 ? "" : "s");
+  }
+
+  function init() {
+    fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (res) {
+        if (!res.ok) throw new Error("GitHub API respondió " + res.status);
+        return res.json();
+      })
+      .then(function (releases) {
+        var byPlatform = {};
+
+        releases.forEach(function (release) {
+          if (release.draft) return;
+          (release.assets || []).forEach(function (asset) {
+            var key = classify(asset.name);
+            if (!key) return;
+            var existing = byPlatform[key];
+            if (!existing || new Date(release.published_at) > new Date(existing.published_at)) {
+              byPlatform[key] = {
+                asset: asset,
+                tag: release.tag_name,
+                published_at: release.published_at
+              };
+            }
+          });
+        });
+
+        renderPrimary(byPlatform, detectPlatformKey());
+        renderGrid(byPlatform);
+      })
+      .catch(function (err) {
+        console.error(err);
+        setReadout("No se pudo consultar GitHub", "is-error");
+        document.getElementById("cta-label").textContent = "Ver releases en GitHub";
+        var ctaButton = document.getElementById("cta-button");
+        ctaButton.href = "https://github.com/" + REPO + "/releases";
+        ctaButton.removeAttribute("aria-disabled");
+        document.getElementById("error-box").className = "error-box is-visible";
+        document.getElementById("platform-grid").innerHTML =
+          '<div class="platform-card is-empty"><div class="platform-name">No se pudo cargar el catálogo</div></div>';
+      });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
